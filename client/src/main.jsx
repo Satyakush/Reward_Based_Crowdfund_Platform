@@ -7,7 +7,8 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import App from './App.jsx';
 import './index.css';
 
-axios.defaults.baseURL = import.meta.env.VITE_API_URL || '';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://crowdfund-backend-nwjn.onrender.com').replace(/\\/$/, '');
+axios.defaults.baseURL = API_BASE_URL;
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
